@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# локальні інструменти дизайну й скріншоти (не частина сайту)
+/preview
+/.agents
+/.impeccable
+/.opencode
+/.taste-skill
+/skills-lock.json

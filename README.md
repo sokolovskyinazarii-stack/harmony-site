@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# НРЦ «ГАРМОНІЯ» — сайт навчально-реабілітаційного центру
 
-## Getting Started
+Редизайн офіційного сайту КЗ ЛОР «Багатопрофільний навчально-реабілітаційний центр «ГАРМОНІЯ»» (м. Борислав, Львівська обл.) — навчально-виробнича практика.
 
-First, run the development server:
+Статичний багатосторінковий сайт: **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **motion** (Framer Motion), **lucide-react**, **Plyr** (відеоплеєр) і **yet-another-react-lightbox** (переглядач фото). Експортується в статичні файли (`output: "export"`), без бекенду, бази даних і адмінки.
+
+## Сторінки
+
+| Маршрут | Що там |
+|---|---|
+| `/` | Hero, «Про заклад», «Один день у „Гармонії“» (scroll-глави) |
+| `/napriamy/` | 4 напрями + каталог послуг із пошуком, фільтрами та модалкою-заявкою |
+| `/napriamy/osvita/`, `/reabilitatsiia/`, `/suprovid/`, `/pozaklasne/` | Окремі сторінки напрямів |
+| `/vstup/` | Теза, «Як зарахувати дитину» (4 кроки), «Документи» |
+| `/media/` | Відео (Plyr) і фотогалерея (лайтбокс із мініатюрами, зумом, клавіатурою) |
+| `404` | Сторінку не знайдено |
+
+На всіх сторінках — спільний хедер, стрічка «Засновник і партнери» та жовтий футер із контактами.
+
+## Локальний запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # статичний експорт у ./out
+npx eslint src     # перевірка коду
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Структура
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/             маршрути, layout, глобальні стилі, іконки (favicon.ico, icon.png, apple-icon.png), manifest.ts
+  components/      Header, PartnerMarquee, Hero, About, DayChapters, Directions, ServicesCatalog,
+                   Videos, Gallery, Statement, Path, Documents, SectionNav, Footer
+  content/         data.ts (контакти, послуги, партнери, галерея, документи), directions.ts
+public/
+  brand/           логотип та іконки
+  partners/        емблеми засновника й партнерів
+  new/             оптимізовані фото й постери
+  videos/          відео з YouTube-каналу «Моя ГАРМОНІЯ»
+DESIGN.md          дизайн-система й історія рішень
+PRODUCT.md         факти про заклад (правда продукту)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Факти й джерела
 
-## Learn More
+Тексти звірено з офіційним сайтом закладу `nrcharmony.xyz` (статут, «Матеріально-технічне забезпечення», «Режимні моменти», «Правила прийому», «Проєкти», «Педагогічна рада») та реєстрами (AIKOM, ЄДЕБО). Фото й відео — з офіційного сайту закладу та YouTube-каналу «Моя ГАРМОНІЯ». Реальні контакти: `+38 (03248) 4-96-59`, `+38 (03248) 4-96-99`, `bssi@ukr.net`, вул. Івана Миколайчука, 6, Борислав.
 
-To learn more about Next.js, take a look at the following resources:
+Стрічка «Засновник і партнери» містить лише задокументовані зв'язки: Львівська обласна рада (засновник), Департамент освіти і науки Львівської ОДА (уповноважений орган), GLOBE Program, Львівський університет ім. І. Франка, Всеукраїнська асоціація батьків і фахівців спеціальної освіти та інклюзії, Бориславська міська рада.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Деплой
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Сайт збирається як статичний експорт і хоститься на Vercel (`vercel --prod`). Деплой відбувається автоматично після пушу в гілку `main`.

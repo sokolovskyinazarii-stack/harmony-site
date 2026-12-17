@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skill tooling and local design artefacts are not app source:
+    ".opencode/**",
+    ".agents/**",
+    ".impeccable/**",
+    "preview/**",
   ]),
 ]);
 

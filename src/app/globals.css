@@ -1,26 +1,418 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #ffffff;
+  --color-surface: #f1f4f8;
+  --color-ink: #0e1726;
+  --color-muted: #51607a;
+  --color-accent: #1f43a8;
+  --color-accent-deep: #173481;
+  --color-sun: #f6c62f;
+  --color-line: #dde3ec;
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Типографіка: баланс заголовків і «pretty» для абзаців (better-typography) */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Буквиця для вступного абзацу: initial-letter там, де підтримується;
+   в інших браузерах просто звичайна перша літера (без float-хаків). */
+.dropcap::first-letter {
+  -webkit-initial-letter: 3;
+  initial-letter: 3;
+  color: var(--color-accent);
+  font-weight: 600;
+  padding-right: 0.06em;
+}
+
+/* Контурні номери кроків: заливка акцентом, де text-stroke не підтримується */
+.numeral-outline {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .numeral-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-accent);
+  }
+}
+
+/* Бігуча стрічка «Засновник і партнери» під хедером: чистий CSS, пауза на hover */
+.partners-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+}
+
+.partners-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: partners-marquee 50s linear infinite;
+  will-change: transform;
+}
+
+.partners-marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.partners-marquee:hover .partners-marquee__track,
+.partners-marquee:focus-within .partners-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes partners-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: none;
+  }
+  .partners-marquee__track {
+    animation: none;
+    will-change: auto;
+  }
+  .partners-marquee__group--dup {
+    display: none;
+  }
+}
+
+/* Plyr: фірмові кольори плеєра */
+.plyr {
+  --plyr-color-main: var(--color-accent);
+  --plyr-video-background: #0e1726;
+  --plyr-video-control-color: #ffffff;
+  --plyr-video-control-color-hover: #ffffff;
+  --plyr-video-control-background-hover: var(--color-accent);
+  --plyr-range-thumb-background: var(--color-sun);
+  --plyr-range-fill-background: var(--color-accent);
+  --plyr-font-family: var(--font-onest);
+  --plyr-control-radius: 8px;
+  --plyr-badge-background: var(--color-accent);
+  --plyr-badge-text-color: #ffffff;
+  --plyr-tooltip-background: rgba(14, 23, 38, 0.92);
+  --plyr-tooltip-color: #ffffff;
+  font-family: var(--font-onest);
+}
+
+.plyr--video .plyr__control--overlaid {
+  background: var(--color-accent);
+  padding: 22px;
+}
+
+.plyr--video .plyr__control--overlaid:hover {
+  background: var(--color-accent-deep);
+}
+
+.plyr--full-ui input[type="range"] {
+  color: var(--color-accent);
+}
+
+/* Yet Another React Lightbox: стилі під палітру сайту */
+.yarl__portal {
+  --yarl__color_backdrop: rgba(14, 23, 38, 0.96);
+  --yarl__color_button: #ffffff;
+  --yarl__color_button_active: #f6c62f;
+  --yarl__color_button_disabled: rgba(255, 255, 255, 0.3);
+  --yarl__button_filter: none;
+  --yarl__button_background_color: transparent;
+  --yarl__toolbar_padding: 16px;
+  --yarl__navigation_button_padding: 16px;
+  --yarl__counter_color: #ffffff;
+  --yarl__counter_filter: none;
+  --yarl__slide_captions_container_background: rgba(14, 23, 38, 0.7);
+  --yarl__slide_description_color: #ffffff;
+  --yarl__thumbnails_container_background_color: rgba(14, 23, 38, 0.86);
+  --yarl__thumbnails_container_padding: 12px;
+  --yarl__thumbnails_thumbnail_background: rgba(255, 255, 255, 0.08);
+  --yarl__thumbnails_thumbnail_border_color: transparent;
+  --yarl__thumbnails_thumbnail_active_border_color: #f6c62f;
+  --yarl__thumbnails_thumbnail_border_radius: 10px;
+  --yarl__thumbnails_vignette_size: 24px;
+  font-family: var(--font-onest);
+}
+
+.yarl__button {
+  filter: none;
+  transition: color 150ms var(--ease), transform 150ms var(--ease);
+}
+
+.yarl__button:hover {
+  color: var(--color-sun);
+}
+
+.yarl__slide_image {
+  border-radius: 12px;
+}
+
+.yarl__counter {
+  font-family: var(--font-onest);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.yarl__slide_description_container {
+  padding: 12px 20px;
+}
+
+.yarl__slide_description {
+  font-family: var(--font-onest);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.yarl__thumbnails_thumbnail {
+  overflow: hidden;
+  opacity: 0.68;
+  transition:
+    opacity 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+
+.yarl__thumbnails_thumbnail:hover,
+.yarl__thumbnails_thumbnail_active {
+  opacity: 1;
+}
+
+/* Спільна сітка: рівні краї на всіх ширинах */
+.wrap {
+  width: min(100% - 48px, 1280px);
+  margin-inline: auto;
+}
+
+/* Кнопки: одна система на всю сторінку */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--m-in) var(--ease),
+    border-color var(--m-in) var(--ease),
+    color var(--m-in) var(--ease),
+    transform var(--m-in) var(--ease);
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-deep);
+  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  border: 1px solid rgba(14, 23, 38, 0.24);
+  color: var(--color-ink);
+  background: #ffffff;
+}
+
+.btn--secondary:hover {
+  border-color: rgba(14, 23, 38, 0.5);
+  background: rgba(14, 23, 38, 0.04);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+.btn__arrow {
+  transition: transform var(--m-in) var(--ease);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
+}
+
+/* Навігаційні слова: підкреслення малюється зліва направо */
+.nav-word {
+  position: relative;
+  padding-block: 4px;
+  transition: color var(--m-in) var(--ease);
+}
+
+.nav-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--m-in) var(--ease);
+}
+
+.nav-word:hover::after,
+.nav-word:focus-visible::after,
+.nav-word[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Картки-посилання: підйом на 2px */
+.card-lift {
+  transition:
+    transform 180ms var(--ease),
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: rgba(14, 23, 38, 0.32);
+  box-shadow: 0 14px 30px -22px rgba(14, 23, 38, 0.35);
+}
+
+/* Hero: одноразовий вхід при завантаженні */
+@keyframes heroLine {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPhoto {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-line > span {
+  display: block;
+  transform: translateY(105%);
+  animation: heroLine 700ms var(--ease-enter) both;
+  animation-delay: calc(140ms + var(--i, 0) * 80ms);
+}
+
+.hero-fade {
+  animation: heroFade 520ms var(--ease-enter) both;
+  animation-delay: var(--d, 520ms);
+}
+
+.hero-photo {
+  animation: heroPhoto 1100ms var(--ease-enter) both;
+}
+
+@media (max-width: 1023px) {
+  .hero-line > span {
+    animation-delay: calc(80ms + var(--i, 0) * 70ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-line > span,
+  .hero-fade,
+  .hero-photo {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .btn,
+  .card-lift,
+  .btn__arrow,
+  .nav-word,
+  .nav-word::after {
+    transition-duration: 0.01ms !important;
+  }
+  .btn:hover,
+  .card-lift:hover {
+    transform: none !important;
+  }
 }

@@ -9,9 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
+    "plyr": "^3.8.5",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "yet-another-react-lightbox": "^3.33.2"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
