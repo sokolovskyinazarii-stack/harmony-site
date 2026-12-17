@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
 import { center, navLinks } from "@/content/data";
+import { asset } from "@/lib/asset";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -45,7 +46,7 @@ export function Header() {
             onClick={() => setOpen(false)}
           >
             <Image
-              src="/brand/logo-icon.png"
+              src={asset("/brand/logo-icon.png")}
               alt=""
               width={40}
               height={40}

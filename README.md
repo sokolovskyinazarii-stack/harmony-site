@@ -30,15 +30,18 @@ npx eslint src     # перевірка коду
 
 ```
 src/
-  app/             маршрути, layout, глобальні стилі, іконки (favicon.ico, icon.png, apple-icon.png), manifest.ts
+  app/             маршрути, layout (метадані й іконки), globals.css, manifest.ts
   components/      Header, PartnerMarquee, Hero, About, DayChapters, Directions, ServicesCatalog,
                    Videos, Gallery, Statement, Path, Documents, SectionNav, Footer
   content/         data.ts (контакти, послуги, партнери, галерея, документи), directions.ts
+  lib/asset.ts     хелпер basePath для шляхів із public/ (потрібен для GitHub Pages)
 public/
-  brand/           логотип та іконки
+  favicon.ico      іконка сайту
+  brand/           логотип, icon-192.png, icon-512.png, apple-icon.png, logo-icon.png
   partners/        емблеми засновника й партнерів
   new/             оптимізовані фото й постери
   videos/          відео з YouTube-каналу «Моя ГАРМОНІЯ»
+.github/workflows/ автодеплой на GitHub Pages (build → out/ → Pages)
 DESIGN.md          дизайн-система й історія рішень
 PRODUCT.md         факти про заклад (правда продукту)
 ```
@@ -49,6 +52,12 @@ PRODUCT.md         факти про заклад (правда продукту
 
 Стрічка «Засновник і партнери» містить лише задокументовані зв'язки: Львівська обласна рада (засновник), Департамент освіти і науки Львівської ОДА (уповноважений орган), GLOBE Program, Львівський університет ім. І. Франка, Всеукраїнська асоціація батьків і фахівців спеціальної освіти та інклюзії, Бориславська міська рада.
 
-## Деплой
+## Деплой — GitHub Pages
 
-Сайт збирається як статичний експорт і хоститься на Vercel (`vercel --prod`). Деплой відбувається автоматично після пушу в гілку `main`.
+Сайт — повністю статичний (Next.js `output: "export"` → тека `out/`), тому хоститься на **GitHub Pages** без серверів, холодних стартів і засинання: файли лежать на CDN Fastly і віддаються миттєво.
+
+- **Адреса:** https://sokolovskyinazarii-stack.github.io/harmony-site/
+- **Автодеплой:** `.github/workflows/deploy.yml` збирає сайт і публікує `out/` на кожен пуш у `main` (або вручну: Actions → «Deploy to GitHub Pages» → Run workflow).
+- **Підкаталог:** GitHub Pages для репозиторію проєкту віддає сайт із `/harmony-site/`, тому у workflow збірка йде з `NEXT_PUBLIC_BASE_PATH=/harmony-site`. Ця змінна потрапляє в `basePath` у `next.config.ts`, а хелпер `asset()` з `src/lib/asset.ts` додає префікс до шляхів у `public/` (фото, відео, логотипи, іконки маніфесту). Локально змінна не задана — сайт працює в корені `http://localhost:3000`.
+- **Локальна перевірка продакшн-збірки:** `$env:NEXT_PUBLIC_BASE_PATH="/harmony-site"; npm run build` (PowerShell) → `out/` можна відкрити будь-яким статичним сервером із префіксом `/harmony-site/`.
+- **Власний домен (за бажанням):** Settings → Pages → Custom domain; після цього `NEXT_PUBLIC_BASE_PATH` можна прибрати з workflow, щоб сайт віддавався з кореня домену.

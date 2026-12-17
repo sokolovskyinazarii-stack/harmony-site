@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { PartnerMarquee } from "@/components/PartnerMarquee";
 import { Footer } from "@/components/Footer";
 import { SectionNav } from "@/components/SectionNav";
+import { asset } from "@/lib/asset";
 import "./globals.css";
 
 const onest = Onest({
@@ -20,6 +21,21 @@ export const metadata: Metadata = {
   },
   description:
     "Багатопрофільний навчально-реабілітаційний центр «ГАРМОНІЯ» у Бориславі: освіта, реабілітація, психолого-педагогічний супровід і позакласне життя.",
+  // Іконки лежать у public/ і підключаються явно з basePath — однаково на всіх сторінках
+  // (файлові конвенції Next для /favicon.ico на головній із basePath давали пропуск лінка).
+  icons: {
+    icon: [
+      { url: asset("/favicon.ico"), type: "image/x-icon" },
+      { url: asset("/brand/icon-512.png"), type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      {
+        url: asset("/brand/apple-icon.png"),
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
+  },
   other: {
     "page-type": "service",
     "site-kind": "other",

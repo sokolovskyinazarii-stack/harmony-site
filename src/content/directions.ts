@@ -1,4 +1,5 @@
 import type { CategoryId } from "./data";
+import { asset } from "@/lib/asset";
 
 export type DirectionSlug = "osvita" | "reabilitatsiia" | "suprovid" | "pozaklasne";
 
@@ -36,7 +37,7 @@ export const directionDetails: DirectionDetail[] = [
       "Окрім уроків, у розкладі — корекційно-розвиткова робота, лікувальні процедури та заняття за інтересами. Молодші класи навчаються за програмами Нової української школи.",
     ],
     hero: {
-      src: "/new/day-2.jpg",
+      src: asset("/new/day-2.jpg"),
       alt: "Учні початкової школи сидять у класі з повітряними кульками",
     },
     sections: [
@@ -86,7 +87,7 @@ export const directionDetails: DirectionDetail[] = [
       "У реабілітації поєднують апаратну фізіотерапію, теплові й водні процедури, інгаляції та електроміостимуляцію.",
     ],
     hero: {
-      src: "/new/dir-rehab.jpg",
+      src: asset("/new/dir-rehab.jpg"),
       alt: "Процедура електрофорезу в медичному відділенні центру",
     },
     sections: [
@@ -112,7 +113,7 @@ export const directionDetails: DirectionDetail[] = [
       "Служба працює з кожним учнем окремо й із класом загалом: допомагає адаптуватися до навчання, налагодити спілкування з однолітками й дорослими, підтримує родини.",
     ],
     hero: {
-      src: "/new/dir-support.jpg",
+      src: asset("/new/dir-support.jpg"),
       alt: "Соціальний педагог центру Юлія Андрушків",
     },
     sections: [
@@ -168,7 +169,7 @@ export const directionDetails: DirectionDetail[] = [
       "У закладі працюють чотири гуртки, діють дослідницькі та творчі проєкти, а протягом року вихованці подорожують Україною. Творчі роботи й виступи стають частиною шкільних свят.",
     ],
     hero: {
-      src: "/new/dir-life.jpg",
+      src: asset("/new/dir-life.jpg"),
       alt: "Учениці в зеленому вбранні з вишивкою виступають на сцені",
     },
     sections: [

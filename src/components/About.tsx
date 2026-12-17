@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { units } from "@/content/data";
+import { asset } from "@/lib/asset";
 
 export function About() {
   return (
@@ -58,7 +59,7 @@ export function About() {
           <div className="lg:col-span-5 lg:col-start-8">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-surface">
               <Image
-                src="/new/about-building.jpg"
+                src={asset("/new/about-building.jpg")}
                 alt="Будівля навчально-реабілітаційного центру «ГАРМОНІЯ» у Бориславі"
                 fill
                 sizes="(min-width: 1024px) 519px, 100vw"

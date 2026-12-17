@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { center } from "@/content/data";
+import { asset } from "@/lib/asset";
 
 const heroAlt =
   "Вихованці та педагоги НРЦ «ГАРМОНІЯ» на святі в Бориславі: діти з жовтими кульками на засніженій площі";
@@ -18,7 +19,7 @@ export function Hero() {
       {/* Фото-шар на десктопі */}
       <div className="hero-photo absolute inset-0 hidden xl:block">
         <Image
-          src="/new/hero.jpg"
+          src={asset("/new/hero.jpg")}
           alt={heroAlt}
           fill
           priority
@@ -30,7 +31,7 @@ export function Hero() {
       {/* Фото на планшеті й телефоні */}
       <div className="hero-photo relative h-[38svh] min-h-[260px] w-full overflow-hidden xl:hidden">
         <Image
-          src="/new/hero.jpg"
+          src={asset("/new/hero.jpg")}
           alt={heroAlt}
           fill
           priority
