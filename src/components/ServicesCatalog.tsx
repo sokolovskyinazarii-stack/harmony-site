@@ -10,6 +10,7 @@ import {
   type CategoryId,
   type Service,
 } from "@/content/data";
+import { gmailComposeUrl } from "@/lib/gmail";
 
 type Filter = CategoryId | "all";
 
@@ -183,6 +184,7 @@ export function ServicesCatalog() {
 
 type FormState = { name: string; phone: string; comment: string };
 type FormErrors = { name?: string; phone?: string };
+type MailDraft = { gmailUrl: string; mailtoUrl: string };
 
 function ServiceModal({
   service,
@@ -338,6 +340,7 @@ function ServiceForm({ service }: { service: Service }) {
   const [form, setForm] = useState<FormState>({ name: "", phone: "", comment: "" });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState("");
+  const [draft, setDraft] = useState<MailDraft | null>(null);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -347,6 +350,7 @@ function ServiceForm({ service }: { service: Service }) {
     if (digits.length < 9) next.phone = "Вкажіть номер телефону, наприклад 097 123 45 67";
     setErrors(next);
     if (Object.keys(next).length > 0) {
+      setDraft(null);
       setStatus("Перевірте поля форми.");
       document.getElementById(next.name ? "svc-name" : "svc-phone")?.focus();
       return;
@@ -361,10 +365,13 @@ function ServiceForm({ service }: { service: Service }) {
     ]
       .filter(Boolean)
       .join("\n");
+    const gmailUrl = gmailComposeUrl({ to: center.email, subject, body });
+    const mailtoUrl = `mailto:${center.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setDraft({ gmailUrl, mailtoUrl });
     setStatus(
-      `Відкриваємо поштову програму з листом на ${center.email}. Якщо лист не з’явився — надішліть його вручну або зателефонуйте.`,
+      "Відкриваємо Gmail у новій вкладці: перевірте лист, за потреби відредагуйте текст і натисніть «Надіслати».",
     );
-    window.location.href = `mailto:${center.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -377,7 +384,8 @@ function ServiceForm({ service }: { service: Service }) {
         Заявка на послугу
       </h4>
       <p className="mt-1.5 text-[14px] leading-[1.55] text-muted">
-        Заповніть поля — відкриється лист на {center.email} із текстом заявки.
+        Заповніть поля — у новій вкладці відкриється Gmail із готовим листом на{" "}
+        {center.email}. Текст можна відредагувати перед надсиланням.
       </p>
 
       <div className="mt-5">
@@ -455,6 +463,28 @@ function ServiceForm({ service }: { service: Service }) {
       <p role="status" aria-live="polite" className="mt-3 text-[13px] leading-[1.55] text-muted">
         {status}
       </p>
+
+      {draft && (
+        <p className="mt-1 text-[13px] leading-[1.55] text-muted">
+          Вкладка не відкрилася?{" "}
+          <a
+            href={draft.gmailUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            Відкрити лист у Gmail
+          </a>{" "}
+          або{" "}
+          <a
+            href={draft.mailtoUrl}
+            className="font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            у поштовій програмі
+          </a>
+          .
+        </p>
+      )}
 
       <p className="mt-2 text-[13px] leading-[1.55] text-muted">
         Або зателефонуйте:{" "}

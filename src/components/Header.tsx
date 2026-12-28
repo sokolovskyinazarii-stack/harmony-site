@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
 import { center, navLinks } from "@/content/data";
 import { asset } from "@/lib/asset";
+import { gmailComposeUrl } from "@/lib/gmail";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -18,6 +19,7 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
+  const gmailUrl = gmailComposeUrl({ to: center.email });
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -149,7 +151,12 @@ export function Header() {
                 <p className="mt-4 text-[14px] leading-relaxed text-muted">
                   {center.addressFull}
                   <br />
-                  <a href={`mailto:${center.email}`} className="underline underline-offset-4">
+                  <a
+                    href={gmailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4"
+                  >
                     {center.email}
                   </a>
                 </p>

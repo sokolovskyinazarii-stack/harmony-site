@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { center, navLinks } from "@/content/data";
+import { gmailComposeUrl } from "@/lib/gmail";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const gmailUrl = gmailComposeUrl({ to: center.email });
 
   return (
     <footer id="contacts" className="relative bg-sun text-ink">
@@ -19,7 +21,9 @@ export function Footer() {
                 Зателефонувати
               </a>
               <a
-                href={`mailto:${center.email}`}
+                href={gmailUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn btn--secondary w-full sm:w-auto"
               >
                 Написати на пошту
@@ -66,7 +70,9 @@ export function Footer() {
                 <dt className="text-[14px] font-medium text-ink/65">Пошта</dt>
                 <dd className="mt-1 font-medium">
                   <a
-                    href={`mailto:${center.email}`}
+                    href={gmailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
                   >
                     {center.email}
